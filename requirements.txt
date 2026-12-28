@@ -1,11 +1,10 @@
-pandas 
-numpy 
+pandas
+numpy
 seaborn
 matplotlib
 scikit-learn
-catboost 
-xgboost 
-dill  
-flask 
+catboost
+xgboost-cpu
+dill
+flask
 gunicorn
-#-e .
