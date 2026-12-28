@@ -26,9 +26,9 @@ from src.utils import save_object, evaluate_models
 
 @dataclass
 class ModelTrainerConfig:
-    trained_model_file_path = os.path.join("artifacts","model.pkl")
+    trained_model_file_path: str = os.path.join("artifacts", "model.pkl")
 
-class modelTrainer:
+class ModelTrainer:
     def __init__(self):
         self.model_trainer_config = ModelTrainerConfig()
 
@@ -47,11 +47,62 @@ class modelTrainer:
                 "Decision Tree": DecisionTreeRegressor(),
                 "Gradient Boosting": GradientBoostingRegressor(),
                 "Linear Regression": LinearRegression(),
-                "K-Neighbors Classifier": KNeighborsRegressor(),
-                "XGBClassifier": XGBRegressor(),
-                "CatBoosting Classifier": CatBoostRegressor(verbose=False),
-                "AdaBoost Classifier": AdaBoostRegressor()
+                "K-Neighbors  Regressor": KNeighborsRegressor(),
+                "XGBoost Regressor": XGBRegressor(),
+                "CatBoost Regressor": CatBoostRegressor(verbose=False),
+                "AdaBoost Regressor": AdaBoostRegressor()
 
+            }
+            params ={
+                "Decision Tree":{
+                    "criterion": ["squared_error", "friedman_mse", "absolute_error"],
+                    "max_depth": [None, 5, 10, 15],
+                    "min_samples_split": [2, 5, 10],
+                    "min_samples_leaf": [1, 2, 4]
+                },
+                "Random Forest":{
+                    "n_estimators": [100, 200, 300],
+                    "max_depth": [None, 5, 10, 15],
+                    "min_samples_split": [2, 5, 10],
+                    "min_samples_leaf": [1, 2, 4]
+                },
+                "Gradient Boosting":{
+                    "n_estimators": [100, 200, 300],
+                    "learning_rate": [0.01, 0.05, 0.1],
+                    "max_depth": [2, 3, 5],
+                    "subsample": [0.8, 1.0]
+                },
+                "Linear Regression":{
+                    "fit_intercept": [True, False],
+                    "positive": [True, False]
+                },
+                "K-Neighbors  Regressor":{
+                    "n_neighbors": [3, 5, 7, 9, 11],
+                    "weights": ["uniform", "distance"],
+                    "p": [1, 2],
+                    "algorithm": ["auto", "ball_tree", "kd_tree"]
+                },
+                "XGBoost Regressor":{
+                    "n_estimators": [100, 200, 300],
+                    "max_depth": [3, 5, 7],
+                    "learning_rate": [0.01, 0.05, 0.1],
+                    "subsample": [0.8, 1.0],
+                    "colsample_bytree": [0.8, 1.0]
+                },
+                "CatBoost Regressor":{
+                    "iterations": [100, 200, 300],
+                    "depth": [4, 6, 8],
+                    "learning_rate": [0.01, 0.05, 0.1],
+                    "l2_leaf_reg": [1, 3, 5]
+                },
+                "AdaBoost Regressor":{
+                    "n_estimators": [50, 100, 200],
+                    "learning_rate": [0.01, 0.05, 0.1, 1.0],
+                    "loss": ["linear", "square", "exponential"]
+                },
+
+
+                
             }
 
             model_report: dict = evaluate_models(
@@ -59,19 +110,18 @@ class modelTrainer:
                 y_train=y_train,
                 X_test=X_test,
                 y_test=y_test,
-                models=models
+                models=models,
+                params=params
             )
 
-            ## to get best model score from dict 
-            best_model_score = max(sorted(model_report.values()))
+            best_model_name = max(
+                model_report,
+                key=lambda name: model_report[name]["cv_score"]
+            )
 
-            ## to get best model name from dict 
+            best_model_score = model_report[best_model_name]["cv_score"]
 
-            best_model_name = list(model_report.keys())[
-                list(model_report.values()).index(best_model_score)
-            ]
-
-            best_model = models[best_model_name]
+            best_model = model_report[best_model_name]["best_model"]
 
             if best_model_score<0.6:
                 raise CustomException("no best model found")
