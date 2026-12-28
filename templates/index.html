@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentIQ | AI Student Performance</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: #f8fafc;
+            background:
+                radial-gradient(circle at 15% 20%, #38216b 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%, #172e64 0%, transparent 35%),
+                #080b18;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 8%;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .tag {
+            color: #c4b5fd;
+            border: 1px solid #514078;
+            background: #21183b;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 20px 80px;
+            text-align: center;
+        }
+
+        .content {
+            max-width: 760px;
+        }
+
+        .badge {
+            display: inline-block;
+            color: #c4b5fd;
+            background: #21183b;
+            border: 1px solid #514078;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 12px;
+            margin-bottom: 27px;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(42px, 7vw, 72px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .gradient {
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 620px;
+            margin: auto;
+        }
+
+        .start-btn {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 16px 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #7c3aed, #2563eb);
+            transition: .25s;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px #6538bd55;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 65px;
+        }
+
+        .feature {
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                padding: 22px 5%;
+            }
+
+            .tag {
+                font-size: 10px;
+            }
+
+            .features {
+                gap: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Student<span>IQ.</span></div>
+        <div class="tag">AI POWERED PLATFORM</div>
+    </nav>
+
+    <main>
+        <div class="content">
+
+            <div class="badge">✦ MACHINE LEARNING PROJECT</div>
+
+            <h1>
+                Understand Student<br>
+                <span class="gradient">Performance with AI</span>
+            </h1>
+
+            <p class="description">
+                Discover the power of machine learning.
+                Enter student academic information and predict
+                mathematics performance using an intelligent
+                regression model.
+            </p>
+
+            <a href="{{ url_for('predict_datapoint') }}"
+               class="start-btn">
+                Start Prediction &nbsp; →
+            </a>
+
+            <div class="features">
+                <div class="feature">✦ ML Powered</div>
+                <div class="feature">✦ Data Driven</div>
+                <div class="feature">✦ Instant Prediction</div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        StudentIQ · Student Performance Prediction System
+    </footer>
+
+</body>
+</html>

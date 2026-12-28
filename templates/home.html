@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentIQ | Performance Predictor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            color: #f8fafc;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(124,58,237,.20), transparent 35%),
+                radial-gradient(ellipse at 90% 80%, rgba(37,99,235,.16), transparent 35%),
+                #080b18;
+            padding: 30px 18px 50px;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: auto;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 55px;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .nav-tag {
+            color: #c4b5fd;
+            background: rgba(139,92,246,.12);
+            border: 1px solid rgba(167,139,250,.25);
+            border-radius: 30px;
+            padding: 9px 16px;
+            font-size: 12px;
+        }
+
+        /* Hero section */
+
+        .hero {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border: 1px solid rgba(167,139,250,.3);
+            background: rgba(124,58,237,.12);
+            color: #c4b5fd;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(35px, 6vw, 57px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            margin-bottom: 16px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 590px;
+            margin: auto;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Main card */
+
+        .main-card {
+            background: rgba(17,24,45,.78);
+            border: 1px solid rgba(148,163,184,.14);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.25);
+            backdrop-filter: blur(18px);
+        }
+
+        .section-heading {
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* Form grid */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 23px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            color: #f8fafc;
+            background: #10182c;
+            border: 1px solid #29344c;
+            border-radius: 11px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            transition: .25s;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #10182c;
+            color: #f8fafc;
+        }
+
+        input:focus, select:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139,92,246,.13);
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 11px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .predict-btn {
+            flex: 1;
+            color: white;
+            background: linear-gradient(100deg, #7c3aed, #2563eb);
+            box-shadow: 0 8px 25px rgba(124,58,237,.25);
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(124,58,237,.35);
+        }
+
+        .reset-btn {
+            color: #cbd5e1;
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+
+        .reset-btn:hover {
+            background: #29364b;
+        }
+
+        /* Prediction result */
+
+        .result-card {
+            margin-top: 30px;
+            padding: 27px;
+            border-radius: 17px;
+            text-align: center;
+            border: 1px solid rgba(52,211,153,.3);
+            background: linear-gradient(
+                120deg,
+                rgba(16,185,129,.10),
+                rgba(59,130,246,.10)
+            );
+            animation: appear .5s ease;
+        }
+
+        .result-label {
+            color: #a7f3d0;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .result-score {
+            font-family: 'Outfit', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: #6ee7b7;
+        }
+
+        .result-description {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 650px) {
+            .navbar {
+                margin-bottom: 40px;
+            }
+
+            .main-card {
+                padding: 23px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+        <div class="logo">Student<span>IQ.</span></div>
+        <div class="nav-tag">AI POWERED PREDICTION</div>
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-badge">
+            ✦ MACHINE LEARNING PROJECT
+        </div>
+
+        <h1>
+            Predict Student<br>
+            <span class="gradient-text">Performance with AI</span>
+        </h1>
+
+        <p>
+            Enter student academic and personal information
+            to estimate their mathematics performance using
+            a trained machine learning model.
+        </p>
+
+    </section>
+
+
+    <!-- Form Card -->
+
+    <div class="main-card">
+
+        <div class="section-heading">
+            <h2>Student Information</h2>
+            <p>Fill in the details below to generate a prediction.</p>
+        </div>
+
+
+        <form action="{{ url_for('predict_datapoint') }}" method="POST">
+
+            <div class="form-grid">
+
+                <!-- Gender -->
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+
+                    <select name="gender" id="gender" required>
+                        <option value="" disabled selected>Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+
+
+                <!-- Race -->
+
+                <div class="form-group">
+                    <label for="race_ethnicity">Race / Ethnicity</label>
+
+                    <select name="race_ethnicity" id="race_ethnicity" required>
+                        <option value="" disabled selected>Select group</option>
+                        <option value="group A">Group A</option>
+                        <option value="group B">Group B</option>
+                        <option value="group C">Group C</option>
+                        <option value="group D">Group D</option>
+                        <option value="group E">Group E</option>
+                    </select>
+                </div>
+
+
+                <!-- Parental Education -->
+
+                <div class="form-group">
+                    <label for="parental_level_of_education">
+                        Parental Level of Education
+                    </label>
+
+                    <select
+                        name="parental_level_of_education"
+                        id="parental_level_of_education"
+                        required
+                    >
+                        <option value="" disabled selected>Select education</option>
+                        <option value="some high school">Some High School</option>
+                        <option value="high school">High School</option>
+                        <option value="some college">Some College</option>
+                        <option value="associate's degree">Associate's Degree</option>
+                        <option value="bachelor's degree">Bachelor's Degree</option>
+                        <option value="master's degree">Master's Degree</option>
+                    </select>
+                </div>
+
+
+                <!-- Lunch -->
+
+                <div class="form-group">
+                    <label for="lunch">Lunch Type</label>
+
+                    <select name="lunch" id="lunch" required>
+                        <option value="" disabled selected>Select lunch type</option>
+                        <option value="standard">Standard</option>
+                        <option value="free/reduced">Free / Reduced</option>
+                    </select>
+                </div>
+
+
+                <!-- Test Preparation -->
+
+                <div class="form-group">
+                    <label for="test_preparation_course">
+                        Test Preparation Course
+                    </label>
+
+                    <select
+                        name="test_preparation_course"
+                        id="test_preparation_course"
+                        required
+                    >
+                        <option value="" disabled selected>Select course status</option>
+                        <option value="none">None</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+
+                <!-- Reading Score -->
+
+                <div class="form-group">
+                    <label for="reading_score">Reading Score (0–100)</label>
+
+                    <input
+                        type="number"
+                        id="reading_score"
+                        name="reading_score"
+                        min="0"
+                        max="100"
+                        step="1"
+                        placeholder="Enter reading score"
+                        required
+                    >
+                </div>
+
+
+                <!-- Writing Score -->
+
+                <div class="form-group full-width">
+                    <label for="writing_score">Writing Score (0–100)</label>
+
+                    <input
+                        type="number"
+                        id="writing_score"
+                        name="writing_score"
+                        min="0"
+                        max="100"
+                        step="1"
+                        placeholder="Enter writing score"
+                        required
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="button-group">
+
+                <button type="submit" class="predict-btn">
+                    ✦ Predict Math Score
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Reset Form
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- Prediction Result -->
+
+        {% if results is defined and results is not none %}
+
+        <div class="result-card">
+
+            <div class="result-label">
+                YOUR PREDICTED MATHEMATICS SCORE
+            </div>
+
+            <div class="result-score">
+                {{ results }} / 100
+            </div>
+
+            <div class="result-description">
+                Prediction generated using your trained ML model.
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer>
+        StudentIQ · Machine Learning Student Performance Prediction
+    </footer>
+
+</div>
+
+</body>
+</html>
