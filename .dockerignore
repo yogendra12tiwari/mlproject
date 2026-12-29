@@ -1,0 +1,8 @@
+venv
+venv312
+.git
+**/__pycache__
+catboost_info
+logs
+mlproject.egg-info
+notebook
